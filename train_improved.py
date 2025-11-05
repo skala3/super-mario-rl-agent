@@ -170,7 +170,7 @@ def train_to_reliable_completion(
     if checkpoint_path and os.path.exists(checkpoint_path):
         print(f"Loading checkpoint: {checkpoint_path}")
         agent.load(checkpoint_path)
-        print("✓ Checkpoint loaded!")
+        print("Checkpoint loaded successfully.")
         print()
 
     # Training tracking
@@ -260,7 +260,7 @@ def train_to_reliable_completion(
         if flag_reached:
             total_completions += 1
             consecutive_completions += 1
-            print(f"\n🎉 COMPLETION #{total_completions}! Episode {episode+1}, Consecutive: {consecutive_completions}/{target_completions}")
+            print(f"\nCOMPLETION #{total_completions}! Episode {episode+1}, Consecutive: {consecutive_completions}/{target_completions}")
 
             # Save completion model
             agent.save(os.path.join(save_dir, f'dqn_completion_{total_completions}.pt'))
